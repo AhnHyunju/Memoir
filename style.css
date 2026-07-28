@@ -1,0 +1,301 @@
+:root {
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+  --secondary-color: #64748b;
+  --success-color: #10b981;
+  --danger-color: #ef4444;
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-sub: #64748b;
+  --border-radius: 16px;
+  --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  padding: 20px 10px;
+}
+
+.app-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* 헤더 */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  color: #1e3a8a;
+  margin-bottom: 6px;
+}
+
+.header p {
+  color: var(--text-sub);
+  font-size: 1.1rem;
+}
+
+/* 카드 공통 스타일 */
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid #e2e8f0;
+}
+
+/* 주제 카드 */
+.topic-card {
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+  border: 2px solid #bfdbfe;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: #1e40af;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.topic-card h2 {
+  font-size: 1.35rem;
+  color: #1e293b;
+  margin-bottom: 16px;
+  word-break: keep-all;
+}
+
+/* 마이크 및 녹음 영역 */
+.record-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.status-tag {
+  background-color: #e2e8f0;
+  color: var(--text-sub);
+  font-weight: bold;
+  padding: 4px 14px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.status-tag.recording {
+  background-color: #fee2e2;
+  color: var(--danger-color);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.guide-text {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: #475569;
+}
+
+/* 커다란 마이크 버튼 (어르신용) */
+.mic-btn {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+  transition: all 0.3s ease;
+  margin-bottom: 24px;
+}
+
+.mic-btn i {
+  font-size: 3rem;
+}
+
+.mic-btn span {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.mic-btn.recording {
+  background-color: var(--danger-color);
+  box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4);
+}
+
+/* 원본 입력 텍스트 박스 */
+.speech-box {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.speech-box label {
+  font-size: 0.95rem;
+  color: var(--text-sub);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.speech-content {
+  width: 100%;
+  min-height: 90px;
+  background-color: #f1f5f9;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 1.15rem;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  word-break: break-all;
+}
+
+/* 공통 버튼 */
+.btn {
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-secondary { background-color: #f1f5f9; color: var(--text-main); border: 1px solid #cbd5e1; }
+.btn-success { background-color: var(--success-color); color: white; font-size: 1.2rem; padding: 14px 28px; }
+.btn-large { font-size: 1.2rem; padding: 14px 28px; width: 100%; justify-content: center; }
+
+/* 결과 카드 */
+.result-card {
+  background-color: #fff8f1;
+  border: 2px solid #ffedd5;
+}
+
+.result-card h3 {
+  color: #c2410c;
+  margin-bottom: 14px;
+}
+
+.result-box {
+  background-color: white;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #fed7aa;
+  margin-bottom: 16px;
+}
+
+.mood-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mood-emoji { font-size: 2rem; }
+.mood-tag { background-color: #fef3c7; color: #b45309; font-size: 0.85rem; font-weight: bold; padding: 2px 10px; border-radius: 10px; }
+
+.refined-text {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: #1e293b;
+  word-break: keep-all;
+}
+
+/* 회고록 히스토리 및 토글 */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.toggle-group {
+  display: flex;
+  background-color: #f1f5f9;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.toggle-btn {
+  border: none;
+  background: none;
+  padding: 6px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-sub);
+}
+
+.toggle-btn.active {
+  background-color: white;
+  color: var(--primary-color);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* 리스트 아이템 스타일 */
+.group-title {
+  font-size: 1.1rem;
+  color: #1e3a8a;
+  margin: 16px 0 8px 0;
+  padding-left: 6px;
+  border-left: 4px solid var(--primary-color);
+}
+
+.history-item {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+
+.history-item-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  margin-bottom: 8px;
+}
+
+.history-item-body {
+  font-size: 1.15rem;
+  color: #0f172a;
+}

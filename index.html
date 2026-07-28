@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 이야기 - 어르신 회고록</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- 폰트 및 아이콘 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- 헤더 -->
+    <header class="header">
+      <h1>🌸 나의 이야기</h1>
+      <p>엄마와 아빠의 소중한 인생을 기록합니다</p>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="main-content">
+      <!-- 오늘 이야기 주제 카드 -->
+      <section class="card topic-card">
+        <span class="badge">오늘의 이야기 주제</span>
+        <h2 id="topicText">"젊었을 적 친구들과 함께 갔던 소풍이나 여행 이야기가 궁금해요."</h2>
+        <button id="nextTopicBtn" class="btn btn-secondary">
+          <i class="fa-solid fa-dice"></i> 다른 질문 보기
+        </button>
+      </section>
+
+      <!-- 음성 입력 영역 -->
+      <section class="card record-card">
+        <div id="statusTag" class="status-tag">대기 중</div>
+        <p class="guide-text">이야기를 시작하시려면 파란 마이크 버튼을 누르세요.</p>
+
+        <!-- 마이크 버튼 -->
+        <button id="micBtn" class="mic-btn">
+          <i class="fa-solid fa-microphone"></i>
+          <span id="micLabel">말하기 시작</span>
+        </button>
+
+        <!-- 원본 인식 글 상자 -->
+        <div class="speech-box">
+          <label><i class="fa-solid fa-comment-dots"></i> 음성 인식 중 (원본):</label>
+          <div id="rawSpeechOutput" class="speech-content" placeholder="마이크 버튼을 누르고 말씀하시면 여기에 글자로 들어옵니다..."></div>
+        </div>
+
+        <button id="finishBtn" class="btn btn-primary btn-large" style="display: none;">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> 이야기 다 했어요 (AI 다듬기)
+        </button>
+      </section>
+
+      <!-- AI 분석 및 문맥 보정 결과 영역 -->
+      <section id="resultCard" class="card result-card" style="display: none;">
+        <h3><i class="fa-solid fa-feather-pointed"></i> 다듬어진 완성 이야기</h3>
+        
+        <div class="result-box">
+          <!-- 자동으로 붙은 어르신 취향 이모티콘과 감정 태그 -->
+          <div class="mood-header">
+            <span id="moodEmoji" class="mood-emoji">🌸</span>
+            <span id="moodTag" class="mood-tag">#따뜻함</span>
+          </div>
+          <!-- 문맥이 자연스럽게 교정된 완성 본문 -->
+          <p id="refinedText" class="refined-text"></p>
+        </div>
+
+        <div class="action-buttons">
+          <button id="saveBtn" class="btn btn-success">
+            <i class="fa-solid fa-floppy-disk"></i> 내 회고록에 저장하기
+          </button>
+        </div>
+      </section>
+
+      <!-- 저장된 회고록 목록 영역 -->
+      <section class="card history-card">
+        <div class="history-header">
+          <h3><i class="fa-solid fa-book-bookmark"></i> 엄마/아빠의 인생 회고록</h3>
+          
+          <!-- 보기 방식 토글 버튼 -->
+          <div class="toggle-group">
+            <button id="groupByDateBtn" class="toggle-btn active">📅 날짜별 보기</button>
+            <button id="groupByTopicBtn" class="toggle-btn">🏷️ 주제별 보기</button>
+          </div>
+        </div>
+
+        <!-- 리스트 출력 컨테이너 -->
+        <div id="historyList" class="history-list">
+          <!-- JS로 회고록 목록이 삽입됩니다 -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
